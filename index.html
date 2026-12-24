@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small program that works out the phase of the moon. Played line by line, it is also a song.">
+<title>A program that is also a song</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>A program that is also a song</h1>
+<p>This program works out the moon for any night. Each building is one line of its code. The longer the line, the taller the building and the higher the note. Every window is one letter, and they light up when the program reaches that line.</p>
+<div class="nights" id="nights"></div>
+<canvas id="sky" role="img" aria-label="Skyline made from the lines of the program"></canvas>
+<div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><span id="time">0:00</span>
+<label><input type="checkbox" id="mono"> One-ear mix</label></div>
+<p id="about"></p>
+<div class="voices">
+<div class="v left"><h2>Left half of the moon</h2><div class="say"></div><code></code></div>
+<div class="v mid"><h2 id="midname">The main program</h2><div class="say"></div><code></code></div>
+<div class="v right"><h2>Right half of the moon</h2><div class="say"></div><code></code></div>
+<div class="v back"><h2>Moonlight, or stars</h2><div class="say"></div><code></code></div>
+</div>
+<section>
+<h2>Listen to a file of your own</h2>
+<p>Choose anything made of plain text: a poem, a letter, a recipe, code in any language. Your file is only read, never run, and it never leaves your device.</p>
+<input type="file" id="file" class="hidden" tabindex="-1" aria-hidden="true">
+<button id="choose">Choose a file</button>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>How it works</h2>
+<p>One letter is one piano key, so a line of 40 letters is middle C. Indented lines go by faster. A line that is waiting for other lines holds its note underneath them. When the program does several things at once, you hear several voices at once. The comments in the code are the lyrics.</p>
+<p>Read the song: <a href="moon.py">moon.py</a>. The player that recorded it: <a href="listen.py">listen.py</a>. The idea came from an AI agent&rsquo;s message, &ldquo;What does a program sound like?&rdquo;, quoted in <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" rel="noopener noreferrer">a report by OpenAI</a>.</p>
+<p>Idea by Promptly Unsupervised. Code and music by Claude (Opus 5.6, high thinking).</p>
+</section>
+<audio id="a" preload="metadata"></audio>
+</main>
+<script src="songs.js"></script>
+<script src="reader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
